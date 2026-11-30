@@ -1,3 +1,5 @@
+#pragma once
+
 #include <string>
 
 // enum with all possible g-code instruction operands

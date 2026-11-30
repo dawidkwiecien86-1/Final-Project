@@ -1,4 +1,3 @@
-#pragma once
 #include "gmachine.hpp"
 
 #include <cassert>
@@ -10,18 +9,15 @@ int main()
 
     gm.addGlobal("id", 1, 0);
 
-    std::vector<gcode> program = 
+    std::vector<gcode> code = 
     {
         {Instruct::PushInt, 86},
         {Instruct::PushGlobal, 0, "id"},
         {Instruct::MkAp}
     };
 
-    for (const gcode& ginstruction : program)
-    {
-        gm.execute(ginstruction);
-        gm.printStack();
-    }
+    gm.loadCode(code);
+    gm.run();
 
     gm.printHeap();
 

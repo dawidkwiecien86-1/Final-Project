@@ -80,6 +80,63 @@ build hcomp: CXX_EXECUTABLE_LINKER__hcomp_ CMakeFiles/hcomp.dir/src/main.cpp.o C
   TARGET_FILE = hcomp
   TARGET_PDB = hcomp.dbg
 
+# =============================================================================
+# Object build statements for EXECUTABLE target hcomp_tests
+
+
+#############################################
+# Order-only phony target for hcomp_tests
+
+build cmake_object_order_depends_target_hcomp_tests: phony || CMakeFiles/hcomp_tests.dir
+
+build CMakeFiles/hcomp_tests.dir/tests/tests.cpp.o: CXX_COMPILER__hcomp_tests_unscanned_ /workspaces/Final-Project/tests/tests.cpp || cmake_object_order_depends_target_hcomp_tests
+  DEP_FILE = CMakeFiles/hcomp_tests.dir/tests/tests.cpp.o.d
+  FLAGS = -std=gnu++20 -Wall -Wextra -Wpedantic -UNDEBUG
+  INCLUDES = -I/workspaces/Final-Project/src/header
+  OBJECT_DIR = CMakeFiles/hcomp_tests.dir
+  OBJECT_FILE_DIR = CMakeFiles/hcomp_tests.dir/tests
+
+build CMakeFiles/hcomp_tests.dir/src/heap.cpp.o: CXX_COMPILER__hcomp_tests_unscanned_ /workspaces/Final-Project/src/heap.cpp || cmake_object_order_depends_target_hcomp_tests
+  DEP_FILE = CMakeFiles/hcomp_tests.dir/src/heap.cpp.o.d
+  FLAGS = -std=gnu++20 -Wall -Wextra -Wpedantic -UNDEBUG
+  INCLUDES = -I/workspaces/Final-Project/src/header
+  OBJECT_DIR = CMakeFiles/hcomp_tests.dir
+  OBJECT_FILE_DIR = CMakeFiles/hcomp_tests.dir/src
+
+build CMakeFiles/hcomp_tests.dir/src/gmachine.cpp.o: CXX_COMPILER__hcomp_tests_unscanned_ /workspaces/Final-Project/src/gmachine.cpp || cmake_object_order_depends_target_hcomp_tests
+  DEP_FILE = CMakeFiles/hcomp_tests.dir/src/gmachine.cpp.o.d
+  FLAGS = -std=gnu++20 -Wall -Wextra -Wpedantic -UNDEBUG
+  INCLUDES = -I/workspaces/Final-Project/src/header
+  OBJECT_DIR = CMakeFiles/hcomp_tests.dir
+  OBJECT_FILE_DIR = CMakeFiles/hcomp_tests.dir/src
+
+
+# =============================================================================
+# Link build statements for EXECUTABLE target hcomp_tests
+
+
+#############################################
+# Link the executable hcomp_tests
+
+build hcomp_tests: CXX_EXECUTABLE_LINKER__hcomp_tests_ CMakeFiles/hcomp_tests.dir/tests/tests.cpp.o CMakeFiles/hcomp_tests.dir/src/heap.cpp.o CMakeFiles/hcomp_tests.dir/src/gmachine.cpp.o
+  OBJECT_DIR = CMakeFiles/hcomp_tests.dir
+  POST_BUILD = :
+  PRE_LINK = :
+  TARGET_FILE = hcomp_tests
+  TARGET_PDB = hcomp_tests.dbg
+
+
+#############################################
+# Utility command for test
+
+build CMakeFiles/test.util: CUSTOM_COMMAND
+  COMMAND = cd /workspaces/Final-Project/build && /usr/bin/ctest --force-new-ctest-process
+  DESC = Running tests...
+  pool = console
+  restat = 1
+
+build test: phony CMakeFiles/test.util
+
 
 #############################################
 # Utility command for edit_cache
@@ -114,7 +171,7 @@ build rebuild_cache: phony CMakeFiles/rebuild_cache.util
 #############################################
 # Folder: /workspaces/Final-Project/build
 
-build all: phony hcomp
+build all: phony hcomp hcomp_tests
 
 # =============================================================================
 # Built-in targets

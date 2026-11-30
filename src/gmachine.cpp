@@ -1,4 +1,3 @@
-#pragma once
 #include "gmachine.hpp"
 
 #include <iostream>
@@ -61,6 +60,23 @@ void GMachine::execute(const gcode& code)
             stack.push_back(app);
             break;
         }
+    }
+}
+
+void GMachine::loadCode(const std::vector<gcode>& code)
+{
+    codeStore = code;
+    pc = 0;
+}
+
+void GMachine::run()
+{
+    while (pc < codeStore.size())
+    {
+        gcode instruction = codeStore.at(pc);
+        ++pc;
+        execute(instruction);
+        printStack();
     }
 }
 

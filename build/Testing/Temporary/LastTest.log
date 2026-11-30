@@ -1,0 +1,18 @@
+Start testing: Nov 30 13:23 UTC
+----------------------------------------------------------
+1/1 Testing: randomTest
+1/1 Test: randomTest
+Command: "/workspaces/Final-Project/build/hcomp_tests" "randomTest"
+Directory: /workspaces/Final-Project/build
+"randomTest" start time: Nov 30 13:23 UTC
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"randomTest" end time: Nov 30 13:23 UTC
+"randomTest" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 30 13:23 UTC

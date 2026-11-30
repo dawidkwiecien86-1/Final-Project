@@ -1,4 +1,3 @@
-#pragma once
 #include "heap.hpp"
 
 #include <utility>
