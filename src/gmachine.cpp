@@ -31,14 +31,14 @@ void GMachine::execute(const gcode& code)
 
         case Instruct::Push:
         {
-            std::size_t offset = static_cast<std::size_t>(code.operand);
+            std::size_t opnum = static_cast<std::size_t>(code.operand);
 
-            if (code.operand < 0 || offset >= stack.size())
+            if (code.operand < 0 || opnum >= stack.size())
             {
-                throw std::runtime_error("Invalid stack offset");
+                throw std::runtime_error("Operand is invalid for 'PUSH'.");
             }
 
-            Ad ad = stack[(stack.size()-1) - offset];
+            Ad ad = stack[(stack.size()-1) - opnum];
             stack.push_back(ad);
             break;
         }
@@ -47,7 +47,7 @@ void GMachine::execute(const gcode& code)
         {
             if (stack.size() < 2)
             {
-                throw std::runtime_error("'MKAP' requires at least two elements in the stack.");
+                throw std::runtime_error("'MKAP' requires at least two items in stack.");
             }
 
             Ad func = stack.back();
@@ -58,6 +58,27 @@ void GMachine::execute(const gcode& code)
 
             Ad app = heap.allocate(appNode{func, arg});
             stack.push_back(app);
+            break;
+        }
+
+        case Instruct::Update:
+        {
+            std::size_t opnum = static_cast<std::size_t>(code.operand);
+
+            if (code.operand <= 0 || opnum >= stack.size())
+            {
+                throw std::runtime_error("Operand is invalid for 'UPDATE'.");
+            }
+
+            Ad curr = stack.back();
+            Ad next = stack[(stack.size()-1) - opnum];
+
+            if (curr != next)
+            {
+                heap.update(next, indNode{curr});
+            }
+
+            stack.pop_back();
             break;
         }
     }

@@ -9,11 +9,13 @@ int main()
 
     gm.addGlobal("id", 1, 0);
 
-    std::vector<gcode> code = 
+    std::vector<gcode> code =
     {
         {Instruct::PushInt, 86},
         {Instruct::PushGlobal, 0, "id"},
-        {Instruct::MkAp}
+        {Instruct::MkAp},
+        {Instruct::PushInt, 86},
+        {Instruct::Update, 1}
     };
 
     gm.loadCode(code);

@@ -8,7 +8,9 @@ enum class Instruct
     PushInt,
     PushGlobal,
     Push,
-    MkAp
+    MkAp,
+    Update,
+    Pop
 };
 
 // contains the differents parts of a g-code instruction
